@@ -1,0 +1,1505 @@
+/* ==========================================================================
+   MY BRAND MAKERS - Marketplace Page Styles
+   Elevated Design System for Existing Marketplace Sections
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. SHARED UTILITIES & TYPOGRAPHY
+   -------------------------------------------------------------------------- */
+.marketplace-body {
+  background-color: #FAFAFB;
+  color: #111827;
+  overflow-x: hidden;
+}
+
+.mp-section-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.35rem;
+  font-weight: 800;
+  color: #0B0F19;
+  line-height: 1.2;
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.mp-section-subtitle {
+  font-size: 1.02rem;
+  color: #64748B;
+  line-height: 1.6;
+  max-width: 720px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #E62E2D 0%, #FF6B6A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   1. HERO SECTION: Elevated Dark Command Center
+   -------------------------------------------------------------------------- */
+.mp-hero-section {
+  position: relative;
+  background: radial-gradient(135% 120% at 50% 0%, #1e2952 0%, #0d1428 55%, #050811 100%) !important;
+  border-radius: 0 0 38px 38px;
+  box-shadow: 0 16px 45px rgba(8, 12, 24, 0.45) !important;
+  padding: 60px 0 75px;
+  color: #FFFFFF;
+  margin-bottom: 45px;
+  overflow: hidden;
+}
+
+.mp-hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(230, 46, 45, 0.12) 0%, rgba(68, 100, 229, 0.12) 60%, transparent 80%);
+  filter: blur(75px);
+  pointer-events: none;
+}
+
+.mp-hero-container {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: 45px;
+  align-items: center;
+  z-index: 2;
+}
+
+.mp-hero-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.mp-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(230, 46, 45, 0.12);
+  border: 1px solid rgba(230, 46, 45, 0.35);
+  border-radius: 9999px;
+  padding: 6px 16px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #FF5A59;
+  width: fit-content;
+  margin-bottom: 20px;
+  backdrop-filter: blur(8px);
+}
+
+.mp-hero-badge-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #E62E2D;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #E62E2D;
+  animation: pulse-dot 1.8s infinite;
+}
+
+@keyframes pulse-dot {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(230, 46, 45, 0.7); }
+  70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(230, 46, 45, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(230, 46, 45, 0); }
+}
+
+.mp-hero-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 3.1rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  margin-bottom: 18px;
+}
+
+.mp-hero-desc {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #CBD5E1;
+  margin-bottom: 30px;
+  max-width: 540px;
+}
+
+.mp-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #E62E2D;
+  color: #FFFFFF;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 14px 28px;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  width: fit-content;
+  box-shadow: 0 8px 24px rgba(230, 46, 45, 0.4);
+  transition: all 0.3s ease;
+}
+
+.mp-hero-cta:hover {
+  background: #C21818;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(230, 46, 45, 0.5);
+}
+
+.mp-hero-visual {
+  position: relative;
+}
+
+.mp-hero-card {
+  position: relative;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(16px);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.mp-hero-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+}
+
+.mp-hero-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   2. PLATFORMS SECTION: WE KEEP A GOOD COMPANY!
+   -------------------------------------------------------------------------- */
+.mp-platforms-section {
+  padding: 70px 0 80px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.mp-platforms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 16px;
+}
+
+.mp-platform-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+  transition: all 0.25s ease;
+}
+
+.mp-platform-card:hover {
+  transform: translateY(-4px);
+  border-color: #E62E2D;
+  box-shadow: 0 10px 22px rgba(230, 46, 45, 0.08);
+}
+
+.mp-platform-card img {
+  max-width: 100%;
+  max-height: 52px;
+  object-fit: contain;
+}
+
+/* --------------------------------------------------------------------------
+   3. SEVENTEEN STEPS SECTION
+   -------------------------------------------------------------------------- */
+.mp-process-section {
+  padding: 85px 0 95px;
+  background: #FAFAFC;
+}
+
+.mp-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.mp-step-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  padding: 24px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.mp-step-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(230, 46, 45, 0.35);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07);
+}
+
+.mp-step-number {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(230, 46, 45, 0.08);
+  color: #E62E2D;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mp-step-icon-wrap {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: #F8FAFC;
+  border: 1px solid #F1F5F9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12px 0 14px;
+  transition: transform 0.3s ease;
+}
+
+.mp-step-card:hover .mp-step-icon-wrap {
+  transform: scale(1.08);
+}
+
+.mp-step-icon-wrap img {
+  max-width: 36px;
+  max-height: 36px;
+  object-fit: contain;
+}
+
+.mp-step-title-pill {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.mp-step-desc {
+  font-size: 0.84rem;
+  color: #64748B;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. ADVANTAGES SECTION: 3D Flip Cards (Harmonized Color System)
+   -------------------------------------------------------------------------- */
+.mp-advantages-section {
+  padding: 95px 0 105px;
+  background: linear-gradient(180deg, #F8FAFC 0%, #EDF2F7 100%);
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.mp-advantages-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(230, 46, 45, 0.08);
+  border: 1px solid rgba(230, 46, 45, 0.25);
+  border-radius: 9999px;
+  padding: 5px 14px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #E62E2D;
+  margin: 0 auto 14px;
+}
+
+.mp-advantages-section .mp-section-title {
+  color: #0F172A;
+}
+
+.mp-advantages-section .mp-section-subtitle {
+  color: #64748B;
+}
+
+.mp-flip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.mp-flip-card-wrapper {
+  perspective: 1200px;
+  height: 440px;
+}
+
+.mp-flip-card {
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.mp-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+  border-radius: 26px;
+}
+
+.mp-flip-card:hover .mp-flip-inner,
+.mp-flip-card.flipped .mp-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.mp-flip-front,
+.mp-flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 34px 26px;
+}
+
+/* Front Card: Pure White Surface (Seamless Illustration Blend) */
+.mp-flip-front {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+  transition: all 0.3s ease;
+}
+
+.mp-flip-card:hover .mp-flip-front {
+  transform: translateY(-4px);
+  border-color: rgba(230, 46, 45, 0.35);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.1);
+}
+
+.mp-adv-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.mp-adv-pill.blue {
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border: 1px solid #BFDBFE;
+}
+
+.mp-adv-pill.red {
+  background: #FEF2F2;
+  color: #DC2626;
+  border: 1px solid #FECACA;
+}
+
+.mp-adv-pill.green {
+  background: #ECFDF5;
+  color: #047857;
+  border: 1px solid #A7F3D0;
+}
+
+.mp-flip-front img {
+  max-height: 155px;
+  max-width: 100%;
+  object-fit: contain;
+  margin-bottom: 20px;
+  transition: transform 0.3s ease;
+}
+
+.mp-flip-card:hover .mp-flip-front img {
+  transform: scale(1.05);
+}
+
+.mp-flip-card-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: 0.02em;
+  margin: 0 0 14px;
+}
+
+.mp-flip-hint-front {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #64748B;
+  background: #F1F5F9;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  margin-top: auto;
+  transition: all 0.25s ease;
+}
+
+.mp-flip-card:hover .mp-flip-hint-front {
+  background: #E62E2D;
+  color: #FFFFFF;
+}
+
+/* Back Card: Themed Midnight Cards with Luminous Accents */
+.mp-flip-back {
+  transform: rotateY(180deg);
+  padding: 38px 28px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+  background: linear-gradient(145deg, #0F172A 0%, #1E293B 100%);
+}
+
+.mp-card-blue .mp-flip-back {
+  border: 2px solid #3B82F6;
+  box-shadow: 0 20px 45px rgba(59, 130, 246, 0.2);
+}
+.mp-card-blue .mp-flip-back h3 {
+  color: #60A5FA;
+}
+
+.mp-card-red .mp-flip-back {
+  border: 2px solid #E62E2D;
+  box-shadow: 0 20px 45px rgba(230, 46, 45, 0.25);
+}
+.mp-card-red .mp-flip-back h3 {
+  color: #FF5A59;
+}
+
+.mp-card-green .mp-flip-back {
+  border: 2px solid #10B981;
+  box-shadow: 0 20px 45px rgba(16, 185, 129, 0.2);
+}
+.mp-card-green .mp-flip-back h3 {
+  color: #34D399;
+}
+
+.mp-flip-back h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+  letter-spacing: 0.02em;
+}
+
+.mp-flip-back p {
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: #F1F5F9;
+  margin-bottom: 20px;
+}
+
+.mp-flip-hint-back {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #94A3B8;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 5px 14px;
+  border-radius: 9999px;
+  margin-top: auto;
+}
+
+/* --------------------------------------------------------------------------
+   5. THINGS WE DO SECTION: Dual-Column Accordion
+   -------------------------------------------------------------------------- */
+.mp-faq-section {
+  padding: 90px 0 100px;
+  background: #FFFFFF;
+}
+
+.mp-faq-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+}
+
+.mp-faq-block-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #F1F5F9;
+}
+
+.mp-faq-block-title svg {
+  color: #E62E2D;
+}
+
+.mp-faq-item {
+  background: #FAFAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+
+.mp-faq-item.active {
+  background: #FFFFFF;
+  border-color: #E62E2D;
+  border-left: 3px solid #E62E2D;
+  box-shadow: 0 4px 14px rgba(230, 46, 45, 0.06);
+}
+
+.mp-faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0F172A;
+  text-align: left;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.mp-faq-toggle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #F1F5F9;
+  color: #E62E2D;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-left: 12px;
+  transition: transform 0.2s ease;
+}
+
+.mp-faq-item.active .mp-faq-toggle {
+  transform: rotate(45deg);
+  background: rgba(230, 46, 45, 0.1);
+}
+
+.mp-faq-answer {
+  display: none;
+  padding: 0 20px 16px;
+  font-size: 0.88rem;
+  color: #64748B;
+  line-height: 1.6;
+}
+
+.mp-faq-item.active .mp-faq-answer {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   6. REAL PARTNERS SECTION
+   -------------------------------------------------------------------------- */
+.mp-partners-section {
+  padding: 90px 0 100px;
+  background: #F8FAFC;
+  border-top: 1px solid #E2E8F0;
+}
+
+.mp-partners-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(230, 46, 45, 0.08);
+  border: 1px solid rgba(230, 46, 45, 0.25);
+  border-radius: 9999px;
+  padding: 5px 14px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #E62E2D;
+  margin: 0 auto 14px;
+}
+
+.mp-partners-badge-dot {
+  width: 6px;
+  height: 6px;
+  background: #E62E2D;
+  border-radius: 50%;
+}
+
+.mp-partners-header {
+  text-align: center;
+}
+
+.mp-partners-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+  margin-bottom: 45px;
+}
+
+.mp-tab-filter-btn {
+  padding: 9px 18px;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 9999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mp-tab-filter-btn:hover {
+  background: #F1F5F9;
+  color: #0F172A;
+}
+
+.mp-tab-filter-btn.active {
+  background: #E62E2D;
+  color: #FFFFFF;
+  border-color: #E62E2D;
+  box-shadow: 0 4px 14px rgba(230, 46, 45, 0.35);
+}
+
+.mp-real-brands-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-bottom: 50px;
+}
+
+.mp-brand-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.mp-brand-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(230, 46, 45, 0.4);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+.mp-brand-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.mp-brand-logo-area {
+  height: 48px;
+  display: flex;
+  align-items: center;
+}
+
+.mp-brand-logo-area img {
+  max-height: 44px;
+  max-width: 140px;
+  object-fit: contain;
+}
+
+.mp-brand-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #0F766E;
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.mp-brand-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin-bottom: 4px;
+}
+
+.mp-brand-niche {
+  font-size: 0.82rem;
+  color: #64748B;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.mp-brand-platforms-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.mp-plat-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.mp-plat-pill.amazon { background: #FEF3C7; color: #92400E; }
+.mp-plat-pill.flipkart { background: #DBEAFE; color: #1E40AF; }
+.mp-plat-pill.myntra { background: #FCE7F3; color: #9D174D; }
+.mp-plat-pill.nykaa { background: #FDF2F8; color: #BE185D; }
+.mp-plat-pill.blinkit { background: #FEF9C3; color: #854D0E; }
+.mp-plat-pill.tata { background: #E0E7FF; color: #3730A3; }
+.mp-plat-pill.meesho { background: #F3E8FF; color: #6B21A8; }
+
+.mp-brand-metric-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #1E293B;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-top: auto;
+}
+
+.mp-brand-metric-bar svg {
+  color: #E62E2D;
+  flex-shrink: 0;
+}
+
+/* Mobile Show More Brands Button */
+.mp-brands-show-more-wrap {
+  display: none;
+  justify-content: center;
+  margin: 15px 0 35px;
+  width: 100%;
+}
+
+.mp-brands-show-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1.5px solid #CBD5E1;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 12px 28px;
+  border-radius: 9999px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  transition: all 0.25s ease;
+}
+
+.mp-brands-show-more-btn svg {
+  color: #E62E2D;
+  transition: transform 0.25s ease;
+}
+
+.mp-brands-show-more-btn:hover,
+.mp-brands-show-more-btn:active {
+  background: #0F172A;
+  color: #FFFFFF;
+  border-color: #0F172A;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.mp-brands-show-more-btn:hover svg,
+.mp-brands-show-more-btn:active svg {
+  color: #FFFFFF;
+}
+
+/* Stats Banner */
+.mp-partners-stats-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: #0B0F19;
+  border-radius: 24px;
+  padding: 32px 40px;
+  color: #FFFFFF;
+}
+
+.mp-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.mp-stat-item-number {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #FFFFFF;
+  line-height: 1.1;
+}
+
+.mp-stat-item-label {
+  font-size: 0.85rem;
+  color: #94A3B8;
+  margin-top: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   7. CALLING SECTION: Ready to Take This Forward?
+   -------------------------------------------------------------------------- */
+.mp-calling-section {
+  padding: 90px 0 100px;
+  background: #FFFFFF;
+}
+
+.mp-calling-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.mp-calling-header h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.2;
+}
+
+.mp-calling-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.mp-call-type-card {
+  background: #FAFAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  padding: 24px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all 0.25s ease;
+}
+
+.mp-call-type-card:hover {
+  transform: translateY(-3px);
+  border-color: #CBD5E1;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.mp-call-type-card p {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 14px;
+}
+
+.mp-call-avatars {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mp-call-avatars img {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 3px solid #FFFFFF;
+  margin-left: -12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  object-fit: cover;
+}
+
+.mp-call-avatars img:first-child {
+  margin-left: 0;
+}
+
+/* Center Video Box */
+.mp-video-card {
+  position: relative;
+  background: #0B0F19;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.mp-video-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.mp-video-participant {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 120px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.mp-video-participant img {
+  width: 100%;
+  display: block;
+}
+
+.mp-booking-call-cta {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.mp-booking-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #E62E2D;
+  color: #FFFFFF;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 12px 28px;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(230, 46, 45, 0.5);
+  transition: all 0.3s ease;
+}
+
+.mp-booking-btn:hover {
+  background: #C21818;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(230, 46, 45, 0.6);
+}
+
+/* --------------------------------------------------------------------------
+   8. RESPONSIVE BREAKPOINTS (Mobile Enhanced, Desktop Untouched)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1200px) {
+  .mp-hero-title {
+    font-size: 2.6rem;
+  }
+  .mp-steps-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .mp-real-brands-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .mp-hero-section {
+    padding: 50px 0 60px;
+    border-radius: 0 0 32px 32px;
+  }
+  .mp-hero-container {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    text-align: center;
+  }
+  .mp-hero-content {
+    align-items: center;
+  }
+  .mp-hero-desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .mp-hero-visual {
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .mp-steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .mp-flip-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .mp-flip-card-wrapper {
+    height: 380px;
+  }
+  .mp-faq-wrapper {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .mp-real-brands-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .mp-calling-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .mp-partners-stats-banner {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 28px 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* 0. Section Titles & Subtitles */
+  .mp-section-title {
+    font-size: 1.85rem;
+    line-height: 1.25;
+    margin-bottom: 10px;
+    padding: 0 4px;
+  }
+  .mp-section-subtitle {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin-bottom: 32px;
+    padding: 0 6px;
+  }
+
+  /* 1. Hero Section */
+  .mp-hero-section {
+    padding: 40px 0 50px;
+    border-radius: 0 0 28px 28px;
+    margin-bottom: 35px;
+  }
+  .mp-hero-badge {
+    font-size: 0.72rem;
+    padding: 5px 14px;
+    margin-bottom: 16px;
+  }
+  .mp-hero-title {
+    font-size: 2.15rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+  .mp-hero-desc {
+    font-size: 0.94rem;
+    line-height: 1.55;
+    margin-bottom: 24px;
+  }
+  .mp-hero-cta {
+    width: 100%;
+    justify-content: center;
+    padding: 14px 24px;
+    font-size: 0.96rem;
+  }
+  .mp-hero-card {
+    border-radius: 20px;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.4);
+  }
+
+  /* 2. Platforms Section */
+  .mp-platforms-section {
+    padding: 50px 0 60px;
+  }
+  .mp-platforms-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .mp-platform-card {
+    height: 76px;
+    padding: 8px;
+    border-radius: 12px;
+  }
+  .mp-platform-card img {
+    max-height: 38px;
+    max-width: 90%;
+  }
+
+  /* 3. Seventeen Steps Section (Sleek 2-Column App Grid) */
+  .mp-process-section {
+    padding: 60px 0 70px;
+  }
+  .mp-steps-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+    align-items: stretch;
+  }
+  .mp-step-card {
+    height: 100%;
+    min-width: 0;
+    padding: 16px 10px 14px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .mp-step-number {
+    top: 8px;
+    left: 8px;
+    width: 24px;
+    height: 24px;
+    font-size: 0.72rem;
+  }
+  .mp-step-icon-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    margin: 8px 0 10px;
+    flex-shrink: 0;
+  }
+  .mp-step-icon-wrap img {
+    max-width: 28px;
+    max-height: 28px;
+  }
+  .mp-step-title-pill {
+    font-size: 0.86rem;
+    margin-bottom: 5px;
+    line-height: 1.3;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+  .mp-step-desc {
+    font-size: 0.74rem;
+    line-height: 1.45;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* 4. Advantages 3D Flip Cards */
+  .mp-advantages-section {
+    padding: 65px 0 75px;
+  }
+  .mp-flip-grid {
+    gap: 18px;
+  }
+  .mp-flip-card-wrapper {
+    height: 370px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mp-flip-front,
+  .mp-flip-back {
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+  .mp-flip-front img {
+    max-height: 130px;
+    margin-bottom: 14px;
+  }
+  .mp-flip-card-title {
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+  }
+  .mp-adv-pill {
+    font-size: 0.68rem;
+    margin-bottom: 12px;
+    padding: 3px 10px;
+  }
+  .mp-flip-hint-front,
+  .mp-flip-hint-back {
+    font-size: 0.72rem;
+    padding: 4px 12px;
+  }
+  .mp-flip-back h3 {
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+  }
+  .mp-flip-back p {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+
+  /* 5. Things We Do Accordion */
+  .mp-faq-section {
+    padding: 60px 0 70px;
+  }
+  .mp-faq-wrapper {
+    gap: 24px;
+  }
+  .mp-faq-block-title {
+    font-size: 1.15rem;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+  }
+  .mp-faq-item {
+    border-radius: 12px;
+    margin-bottom: 10px;
+  }
+  .mp-faq-question {
+    padding: 14px 16px;
+    font-size: 0.88rem;
+    min-height: 48px;
+  }
+  .mp-faq-toggle {
+    width: 24px;
+    height: 24px;
+    font-size: 0.95rem;
+    margin-left: 8px;
+  }
+  .mp-faq-answer {
+    padding: 0 16px 14px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  /* 6. Real Partners Section */
+  .mp-partners-section {
+    padding: 65px 0 75px;
+  }
+  .mp-partners-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 4px 16px 12px;
+    margin: 16px -16px 28px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .mp-partners-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .mp-tab-filter-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 8px 16px;
+    font-size: 0.82rem;
+  }
+  .mp-real-brands-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .mp-brands-show-more-wrap {
+    display: flex !important;
+    justify-content: center;
+    margin: 10px 0 35px;
+    width: 100%;
+  }
+  .mp-brand-card {
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+  .mp-brand-card-top {
+    margin-bottom: 12px;
+  }
+  .mp-brand-logo-area {
+    height: 40px;
+  }
+  .mp-brand-logo-area img {
+    max-height: 36px;
+  }
+  .mp-brand-verified {
+    font-size: 0.68rem;
+    padding: 2px 7px;
+  }
+  .mp-brand-title {
+    font-size: 1.05rem;
+    margin-bottom: 3px;
+  }
+  .mp-brand-niche {
+    font-size: 0.78rem;
+    margin-bottom: 12px;
+  }
+  .mp-brand-platforms-row {
+    gap: 4px;
+    margin-bottom: 14px;
+  }
+  .mp-plat-pill {
+    font-size: 0.68rem;
+    padding: 2px 6px;
+  }
+  .mp-brand-metric-bar {
+    font-size: 0.74rem;
+    padding: 7px 10px;
+  }
+  .mp-partners-stats-banner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 12px;
+    padding: 22px 16px;
+    border-radius: 18px;
+    margin-top: 30px;
+  }
+  .mp-stat-item-number {
+    font-size: 1.7rem;
+  }
+  .mp-stat-item-label {
+    font-size: 0.75rem;
+  }
+
+  /* 7. Calling Section */
+  .mp-calling-section {
+    padding: 60px 0 70px;
+  }
+  .mp-calling-header {
+    margin-bottom: 32px;
+  }
+  .mp-calling-header h2 {
+    font-size: 1.9rem;
+  }
+  .mp-calling-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .mp-calling-grid .center-block {
+    order: 1;
+    width: 100%;
+  }
+  .mp-calling-grid .left-block,
+  .mp-calling-grid .right-block {
+    order: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+  }
+  .mp-call-type-card {
+    padding: 14px 10px;
+    border-radius: 14px;
+    margin-bottom: 0;
+  }
+  .mp-call-type-card p {
+    font-size: 0.8rem;
+    margin-bottom: 8px;
+  }
+  .mp-call-avatars img {
+    width: 32px;
+    height: 32px;
+    margin-left: -8px;
+    border-width: 2px;
+  }
+  .mp-video-card {
+    border-radius: 20px;
+  }
+  .mp-video-participant {
+    width: 90px;
+    top: 10px;
+    right: 10px;
+    border-radius: 10px;
+  }
+  .mp-booking-call-cta {
+    bottom: 14px;
+    padding: 0 16px;
+  }
+  .mp-booking-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 20px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .mp-hero-title {
+    font-size: 1.9rem;
+  }
+  .mp-platforms-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .mp-platform-card {
+    height: 68px;
+    padding: 6px;
+  }
+  .mp-platform-card img {
+    max-height: 32px;
+  }
+  .mp-steps-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+  .mp-step-card {
+    min-width: 0;
+    padding: 14px 8px 12px;
+  }
+  .mp-step-number {
+    width: 22px;
+    height: 22px;
+    font-size: 0.68rem;
+  }
+  .mp-step-icon-wrap {
+    width: 42px;
+    height: 42px;
+    margin: 6px 0 8px;
+    flex-shrink: 0;
+  }
+  .mp-step-icon-wrap img {
+    max-width: 24px;
+    max-height: 24px;
+  }
+  .mp-step-title-pill {
+    font-size: 0.8rem;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+  .mp-step-desc {
+    font-size: 0.7rem;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+  .mp-partners-stats-banner {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 8px;
+    padding: 18px 12px;
+  }
+  .mp-stat-item-number {
+    font-size: 1.5rem;
+  }
+  .mp-stat-item-label {
+    font-size: 0.7rem;
+  }
+}

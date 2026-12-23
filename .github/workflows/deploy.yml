@@ -1,0 +1,32 @@
+name: Deploy Live via FTP/SFTP
+
+on:
+  push:
+    branches:
+      - main  # Trigger on push to main branch
+
+jobs:
+  web-deploy:
+    name: Deploy to Hosting
+    runs-on: ubuntu-latest
+    steps:
+      - name: 🚚 Get latest code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2 # Faster git diff
+
+      - name: 📂 Sync files to live server
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          # Destination path on hosting (usually public_html/ or public_html/subfolder)
+          server-dir: public_html/
+          # Exclude files that shouldn't be deployed to production
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            README.md
+            *.log

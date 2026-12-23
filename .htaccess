@@ -1,0 +1,77 @@
+# ==============================================================================
+# MY BRAND MAKERS - Apache Configuration for Hostinger Single Web Hosting
+# ==============================================================================
+
+# 1. Enable Rewrite Engine
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Redirect HTTP to HTTPS (Production only - bypassed on localhost)
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+  RewriteCond %{HTTPS} off
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Allow access to existing files and directories
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Redirect .html URLs to .php equivalents (backwards compatibility)
+  RewriteRule ^(.+)\.html$ /$1.php [R=301,L]
+
+  # Clean URLs Rewrite Rules (e.g., /about -> about.php)
+  RewriteRule ^about/?$ /about.php [L]
+  RewriteRule ^work/?$ /work.php [L]
+  RewriteRule ^our-work/?$ /work.php [L]
+  RewriteRule ^courses/?$ /courses.php [L]
+  RewriteRule ^careers/?$ /careers.php [L]
+  RewriteRule ^contact/?$ /contact.php [L]
+  RewriteRule ^influencer-marketing/?$ /influencer-marketing.php [L]
+  RewriteRule ^influencers-marketing/?$ /influencer-marketing.php [L]
+  RewriteRule ^ecommerce-marketing/?$ /ecommerce-marketing.php [L]
+  RewriteRule ^e-commerce-marketing/?$ /ecommerce-marketing.php [L]
+  RewriteRule ^website-designing/?$ /website-designing.php [L]
+  RewriteRule ^website-design/?$ /website-designing.php [L]
+  RewriteRule ^content-creation/?$ /content-creation.php [L]
+  RewriteRule ^content-creation-service/?$ /content-creation.php [L]
+  RewriteRule ^real-estate-leads/?$ /real-estate-leads.php [L]
+  RewriteRule ^real-estate-marketing/?$ /real-estate-leads.php [L]
+</IfModule>
+
+# 2. Browser Caching & Expiration Rules
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 month"
+
+  # HTML documents - 1 hour
+  ExpiresByType text/html "access plus 1 hour"
+
+  # CSS & JS - 1 year
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+
+  # Images & Favicons - 1 year
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/gif "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+</IfModule>
+
+# 3. Enable GZIP Deflate Compression for Speed
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# 4. Security Headers
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set X-XSS-Protection "1; mode=block"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# 5. Prevent Directory Browsing
+Options -Indexes
