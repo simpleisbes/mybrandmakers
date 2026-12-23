@@ -4,7 +4,7 @@ Website of My Brand Makers, a performance marketing agency for D2C, Ayurvedic an
 
 ### 🔗 [View the live site](https://simpleisbes.github.io/mybrandmakers/)
 
-[![My Brand Makers homepage banner](assets/images/hero-graphic-clean.png)](https://simpleisbes.github.io/mybrandmakers/)
+[![My Brand Makers homepage banner](assets/images/hero-collage-graphic.jpg)](https://simpleisbes.github.io/mybrandmakers/)
 
 ## Pages
 
